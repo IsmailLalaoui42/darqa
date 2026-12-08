@@ -11,6 +11,7 @@ Projet de l'atelier « Imaginez votre startup » (Ingénierie IA et cybersécuri
 | `01_Dossier_DARQA.pdf` | Dossier unique : analyse, six livrables, annexes |
 | `02_Presentation_DARQA.pptx` et `.pdf` | Support de soutenance, 12 diapositives |
 | `05_Plan_financier_DARQA.xlsx` | Plan financier sur 36 mois, hypothèses modifiables |
+| `06_Plan_de_lancement_DARQA.pdf` | Plan de lancement et de commercialisation : contexte marocain, cibles, canaux, vente, 90 premiers jours |
 | `MVP_Darqa/` | MVP : Darqa Scan, Darqa Coach, micro-formation |
 | `donnees/` | Agrégats de l'étude DMARC (aucun nom d'organisation) |
 | `sources/` | Scripts qui génèrent le dossier, le classeur, les graphiques et la présentation |
@@ -184,6 +185,7 @@ python modele.py          # modèle financier, référence unique des chiffres
 python charts.py          # graphiques
 python build_xlsx.py      # classeur Excel
 python build_dossier.py   # dossier PDF
+python build_lancement.py # plan de lancement PDF
 python deck_data.py && node build_deck.js   # présentation PPTX
 ```
 

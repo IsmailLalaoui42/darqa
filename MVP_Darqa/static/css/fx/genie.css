@@ -1,0 +1,169 @@
+/* DARQA FX · genie : feuille d'audit papier aspirée dans un téléphone, au défilement.
+   Sans JS ou en mouvement réduit : feuille et téléphone côte à côte, statiques.
+   Avec JS : .fx-genie--live, piste haute et scène collante (voir genie.js). */
+
+.fx-genie{
+  position:relative;isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,23.6fr) minmax(0,38.2fr) minmax(0,38.2fr);
+  align-items:center;column-gap:var(--s6);row-gap:var(--s6);
+  padding:var(--s8) max(var(--s5),calc((100% - 1280px) / 2));
+  color:var(--fg);
+}
+.fx-genie__copy{max-width:30ch}
+.fx-genie__copy > p:last-child{margin:0;color:var(--fg-muted)}
+
+/* ---------- feuille ---------- */
+.fx-genie__sheet{
+  --fx-genie-lift:1;
+  position:relative;justify-self:center;
+  container-type:inline-size;
+  display:flex;flex-direction:column;gap:var(--s3);
+  width:min(100%,26rem,calc((100vh - 2 * var(--s8)) / 1.414));
+  width:min(100%,26rem,calc((100svh - 2 * var(--s8)) / 1.414));
+  aspect-ratio:1 / 1.414;
+  margin:0;padding:var(--s6);
+  background:var(--paper);color:var(--ink);
+  font-family:var(--font-sans);
+}
+.fx-genie__sheet > :not(.fx-genie__grain){position:relative}
+/* ombre portée sous le bord bas (hors du papier : la feuille est un contexte d'empilement) */
+.fx-genie__sheet::before{
+  content:"";position:absolute;top:100%;left:10%;right:1.5%;height:1px;
+  box-shadow:var(--shadow);transform:rotate(.6deg);transform-origin:0 0;
+  clip-path:inset(0 -80px -120px -80px);
+  opacity:var(--fx-genie-lift);pointer-events:none;
+}
+/* ombré intérieur du coin, très léger */
+.fx-genie__sheet::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to top left,color-mix(in oklch,var(--ink) 11%,transparent),transparent 13%),
+    linear-gradient(to right,transparent 93%,color-mix(in oklch,var(--ink) 4%,transparent));
+}
+.fx-genie__grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;opacity:.45}
+.fx-genie__defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.fx-genie__defs feDiffuseLighting{lighting-color:var(--fg)}
+
+.fx-genie__sheet > header{
+  display:flex;justify-content:space-between;gap:var(--s2);
+  padding-bottom:var(--s2);border-bottom:1px solid color-mix(in oklch,var(--ink) 22%,transparent);
+  font:500 clamp(8px,3.1cqw,13px)/1.2 var(--font-mono);font-variant-caps:all-small-caps;letter-spacing:.08em;
+  color:color-mix(in oklch,var(--ink) 66%,var(--paper));
+}
+.fx-genie__sheet h3{
+  margin:var(--s1) 0 0;color:var(--ink);
+  font:400 clamp(15px,7cqw,30px)/1.1 var(--font-display);letter-spacing:-.015em;
+  overflow-wrap:anywhere;
+}
+.fx-genie__sheet .fx-genie__score{
+  align-self:flex-start;margin:0;padding:.2em .75em;
+  border:1px solid color-mix(in oklch,var(--ink) 30%,transparent);border-radius:var(--r-pill);
+  font:500 clamp(8px,3cqw,13px)/1.3 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.fx-genie__sheet ol{
+  margin:var(--s1) 0 0;padding:0;list-style:none;counter-reset:fxg;
+  display:grid;gap:var(--s2);
+  font:400 clamp(9px,3.35cqw,14px)/1.42 var(--font-sans);
+}
+.fx-genie__sheet li{
+  counter-increment:fxg;display:grid;grid-template-columns:2.3em 1fr;
+  padding-top:var(--s2);border-top:1px solid color-mix(in oklch,var(--ink) 12%,transparent);
+}
+.fx-genie__sheet li::before{
+  content:counter(fxg,decimal-leading-zero);
+  font:500 .86em/1.65 var(--font-mono);font-variant-numeric:tabular-nums;
+  color:color-mix(in oklch,var(--ink) 55%,var(--paper));
+}
+.fx-genie__sheet > footer{
+  margin-top:auto;padding:var(--s2) 0 0;isolation:auto;
+  border-top:1px solid color-mix(in oklch,var(--ink) 22%,transparent);
+  font:400 clamp(7px,2.5cqw,11px)/1.3 var(--font-mono);letter-spacing:.02em;
+  color:color-mix(in oklch,var(--ink) 62%,var(--paper));
+}
+/* pendant l'effet : l'original reste dans l'arbre d'accessibilité, seules les bandes se voient */
+.fx-genie__sheet.is-warping{background:transparent}
+.fx-genie__sheet.is-warping > *,.fx-genie__sheet.is-warping::after{opacity:0}
+
+/* ---------- téléphone ---------- */
+.fx-genie__phone{
+  justify-self:center;container-type:inline-size;
+  width:min(100%,17rem,calc((100vh - 2 * var(--s8)) * .4737));
+  width:min(100%,17rem,calc((100svh - 2 * var(--s8)) * .4737));
+}
+.fx-genie__device{
+  position:relative;aspect-ratio:9 / 19;padding:3cqw;
+  border:1px solid var(--line-strong);border-radius:15cqw;
+}
+.fx-genie__screen{
+  position:relative;height:100%;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:var(--bg-2);border:1px solid var(--line);border-radius:12cqw;
+}
+.fx-genie__notch{
+  position:absolute;top:3.4cqw;left:50%;width:30cqw;height:7cqw;transform:translateX(-50%);
+  background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-pill);
+}
+.fx-genie__bar{
+  display:flex;align-items:center;gap:2.6cqw;
+  padding:15cqw 6cqw 4cqw;border-bottom:1px solid var(--line);
+}
+.fx-genie__icon{width:8cqw;height:8cqw;flex:none;fill:none;stroke:var(--fg-muted);stroke-width:1.6;stroke-linejoin:round}
+.fx-genie__name{font:600 clamp(9px,5.4cqw,15px)/1 var(--font-sans);letter-spacing:.02em;color:var(--fg)}
+.fx-genie__status{margin-left:auto;font:400 clamp(7px,3.6cqw,11px)/1 var(--font-mono);color:var(--fg-faint)}
+.fx-genie__thread{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4cqw;padding:5cqw 5cqw 8cqw}
+.fx-genie__ghost{
+  width:58%;display:grid;gap:2.2cqw;padding:3.6cqw;
+  border:1px solid var(--line);border-radius:var(--r-badge);border-start-start-radius:var(--s1);
+}
+.fx-genie__ghost span{height:2.4cqw;border-radius:var(--r-pill);background:var(--line-strong)}
+.fx-genie__ghost span + span{width:62%}
+.fx-genie__bubble{
+  --fx-genie-frame:1;
+  position:relative;isolation:isolate;width:90%;
+  display:grid;grid-template-columns:30% 1fr;align-items:start;gap:3cqw 3.6cqw;padding:3.6cqw;
+  border-radius:var(--r-badge);border-start-start-radius:var(--s1);
+}
+.fx-genie__bubble::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:var(--card-solid);border:1px solid var(--line-strong);
+  opacity:var(--fx-genie-frame);
+}
+.fx-genie__thumb{position:relative;overflow:hidden;width:100%;aspect-ratio:1 / 1.414;background:var(--paper)}
+.fx-genie__thumb > .fx-genie__sheet{position:absolute;left:0;top:0;margin:0;max-width:none;transform-origin:0 0}
+.fx-genie__line{margin:0;font:500 clamp(9px,4.9cqw,14px)/1.36 var(--font-sans);color:var(--fg);text-wrap:pretty}
+.fx-genie__meta{
+  grid-column:1 / -1;display:flex;justify-content:flex-end;align-items:center;gap:1.4cqw;
+  font:400 clamp(7px,3.3cqw,10px)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-faint);
+}
+.fx-genie__meta svg{width:4.6cqw;height:4.6cqw;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- mode vivant : piste + scène collante ---------- */
+.fx-genie--live{
+  grid-template-columns:minmax(0,23.6fr) minmax(0,76.4fr);
+  grid-template-rows:240vh;align-items:start;padding-block:0;
+}
+.fx-genie--live > .fx-genie__copy{
+  position:sticky;top:0;height:100vh;height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.fx-genie__stage{
+  position:sticky;top:0;height:100vh;height:100svh;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:var(--s6);
+}
+.fx-genie__strips{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
+.fx-genie__strip{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
+.fx-genie__strip > .fx-genie__sheet{position:absolute;margin:0;max-width:none}
+
+/* ---------- mobile : empilé, la feuille au-dessus du téléphone ---------- */
+@media (max-width:760px){
+  .fx-genie{grid-template-columns:minmax(0,1fr);padding:var(--s7) var(--s4)}
+  .fx-genie__sheet{
+    justify-self:start;aspect-ratio:auto;min-height:calc(min(62vw,31vh) * 1.414);min-height:calc(min(62vw,31svh) * 1.414);
+    width:min(100%,62vw,31vh);width:min(100%,62vw,31svh);padding:var(--s4);gap:var(--s2);
+  }
+  .fx-genie__phone{justify-self:end;width:min(44vw,19vh);width:min(44vw,19svh)}
+  .fx-genie--live{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 190vh;grid-template-rows:auto 190svh;padding-block:var(--s7) 0}
+  .fx-genie--live > .fx-genie__copy{position:static;height:auto;display:block}
+  .fx-genie__stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;row-gap:var(--s6)}
+}

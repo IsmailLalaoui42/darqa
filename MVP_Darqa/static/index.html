@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0908">
+<meta name="description" content="DARQA vérifie si votre domaine peut être usurpé, analyse les messages suspects et forme vos salariés, en français et en darija. Abonnements pour TPE et PME marocaines.">
+<title>DARQA · Bouclier cyber des PME marocaines</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/site.css">
+<link rel="stylesheet" href="/static/css/fx/liquid.css">
+<link rel="stylesheet" href="/static/css/fx/tunnel.css">
+<link rel="stylesheet" href="/static/css/fx/flythrough.css">
+<link rel="stylesheet" href="/static/css/fx/momentum.css">
+<link rel="stylesheet" href="/static/css/fx/genie.css">
+<link rel="stylesheet" href="/static/css/fx/cylinder.css">
+<link rel="stylesheet" href="/static/css/fx/landscape.css">
+<link rel="stylesheet" href="/static/css/fx/type.css">
+<link rel="stylesheet" href="/static/css/fx/cursor.css">
+<script defer src="/static/js/fx/core.js"></script>
+<script defer src="/static/js/fx/liquid.js"></script>
+<script defer src="/static/js/fx/tunnel.js"></script>
+<script defer src="/static/js/fx/flythrough.js"></script>
+<script defer src="/static/js/fx/momentum.js"></script>
+<script defer src="/static/js/fx/genie.js"></script>
+<script defer src="/static/js/fx/cylinder.js"></script>
+<script defer src="/static/js/fx/landscape.js"></script>
+<script defer src="/static/js/fx/type.js"></script>
+<script defer src="/static/js/fx/smooth.js"></script>
+<script defer src="/static/js/fx/cursor.js"></script>
+<script defer src="/static/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#outils">Aller aux outils</a>
+
+<div class="atmos" aria-hidden="true"></div>
+<svg class="grain" aria-hidden="true" focusable="false"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="topo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .006" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="DARQA, accueil">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27 7v8.2c0 6.9-4.6 12-11 14.3C9.6 27.2 5 22.1 5 15.2V7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 9.6a6.4 6.4 0 1 0 6.4 6.4" fill="none" stroke="oklch(72% 0.18 38)" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>DARQA</span><span class="ar" lang="ar">درقة</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#etapes">Comment ça marche</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">Questions</a>
+      <a class="cta" href="#outils">Essayer</a>
+    </nav>
+    <span class="scrollbar" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero-wrap">
+<section class="wrap hero" aria-labelledby="titre">
+  <div class="fx-liquid" data-fx="liquid" aria-hidden="true">
+  <pre class="fx-liquid__src">$ dig +short TXT _dmarc.votre-entreprise.ma
+(aucune réponse)                         DMARC ABSENT
+$ dig +short TXT votre-entreprise.ma
+"v=spf1 include:_spf.exemple.ma ~all"     SPF PERMISSIF
+$ curl -sI https://votre-entreprise.ma | grep -i strict-transport
+(aucun en-tête)                          HSTS ABSENT
+> From: direction@votre-entreprise.ma
+> Objet : virement urgent, nouveau RIB    USURPATION POSSIBLE
+# Exemple illustratif</pre>
+  </div>
+  <p class="eyebrow">
+    <span class="chip"><i aria-hidden="true"></i><span data-scramble>Audit gratuit, sans compte</span></span>
+    <span class="chip"><span data-scramble>Français · Darija</span></span>
+  </p>
+  <h1 id="titre">Le bouclier cyber des PME, <em>en darija.</em></h1>
+  <div class="hero-body">
+    <div class="hero-main">
+      <p class="lede">Vérifiez en <b>30 secondes</b> si votre nom de domaine peut être usurpé, faites lire un message douteux avant de répondre, et formez votre équipe deux minutes par jour.</p>
+      <form class="quick" id="heroForm" novalidate>
+        <label class="sr" for="heroDomain">Votre nom de domaine</label>
+        <input id="heroDomain" name="domain" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="votre-entreprise.ma">
+        <button class="btn btn-primary" type="submit">Vérifier mon domaine <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <div class="hero-aside">
+      <ul class="under">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Lecture des informations publiques uniquement</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rien n'est conservé</li>
+      </ul>
+      <p class="alt">Pas de site web ? <a href="#outils" data-open="coach">Faites vérifier un message reçu</a>.</p>
+      <p class="hint-reveal" aria-hidden="true"><span class="h-fine">Passez le pointeur sur la page</span><span class="h-touch">Touchez la page</span> : voici ce qu'un fraudeur lit de votre domaine.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="proof reveal">
+    <span class="dotnum num" aria-label="56,1 pour cent" data-count>56,1 %</span>
+    <p data-illume>des grandes organisations marocaines mesurées laissent leur domaine usurpable par e-mail. Si elles sont exposées, une PME sans informaticien l'est aussi.
+      <small>Mesure DARQA par DNS public, 7 décembre 2026, 57 domaines. Méthode en annexe C du dossier.</small></p>
+  </div>
+  <div class="halftone" aria-hidden="true"></div>
+</div>
+</div>
+
+<section class="fx-tunnel-track" aria-label="Transition">
+  <div class="fx-tunnel" data-fx="tunnel">
+    <div class="fx-tunnel__copy">
+      <p class="fx-tunnel__line" data-at="0.15">Votre domaine est votre signature.</p>
+      <p class="fx-tunnel__line" data-at="0.45">Un fraudeur peut l'imiter en quelques minutes.</p>
+      <p class="fx-tunnel__line" data-at="0.75">DARQA vous montre où, et comment fermer la porte.</p>
+    </div>
+  </div>
+</section>
+
+<div id="etapes">
+<section class="fx-flythrough" data-fx="flythrough" aria-labelledby="etapes-title">
+  <div class="fx-flythrough__intro">
+    <p class="kicker">Comment ça marche</p>
+    <h2 id="etapes-title">Trois gestes, aucune installation.</h2>
+  </div>
+  <ol class="fx-flythrough__planes">
+    <li class="fx-flythrough__plane"><span class="fx-flythrough__n">01</span><h3>Vérifiez votre domaine</h3><p>Dix contrôles publics : e-mail (SPF, DMARC), HTTPS et en-têtes de sécurité. Une note sur 100.</p><span class="fx-flythrough__t">30 secondes</span></li>
+    <li class="fx-flythrough__plane"><span class="fx-flythrough__n">02</span><h3>Faites lire un message</h3><p>Collez un SMS, un WhatsApp ou un e-mail. Le coach repère l'urgence, la demande de code, le faux lien.</p><span class="fx-flythrough__t">10 secondes</span></li>
+    <li class="fx-flythrough__plane"><span class="fx-flythrough__n">03</span><h3>Entraînez votre équipe</h3><p>Une question par jour sur WhatsApp. Trois réflexes suffisent à éviter les pièges les plus courants.</p><span class="fx-flythrough__t">2 minutes par jour</span></li>
+  </ol>
+</section>
+</div>
+
+<section class="sec" id="arene" aria-labelledby="t-arene">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Messages reçus cette semaine</p>
+        <h2 id="t-arene">Lancez un message vers le coach.</h2>
+      </div>
+      <p class="intro">Attrapez une bulle, jetez-la, ou touchez-la : le coach la lit en direct et vous dit pourquoi elle inquiète. Au clavier, Tab puis Entrée.</p>
+    </div>
+    <div class="arena-wrap reveal">
+      <div class="fx-momentum" data-fx="momentum">
+        <button class="fx-momentum__card" type="button" data-msg="CNSS: lcompte dyalek gha ytbloka lyoum. Seft lina lcode li wslek f SMS daba: http://cnss-ma.info/verif"><span class="fx-momentum__from">SMS · « CNSS »</span><span class="fx-momentum__body">Lcompte dyalek gha ytbloka lyoum. Seft lina lcode li wslek f SMS…</span></button>
+        <button class="fx-momentum__card" type="button" data-msg="Bonjour, c'est le directeur. J'ai besoin d'un virement urgent vers un nouveau RIB aujourd'hui, restez discret s'il vous plaît."><span class="fx-momentum__from">E-mail · « Directeur »</span><span class="fx-momentum__body">J'ai besoin d'un virement urgent vers un nouveau RIB aujourd'hui, restez discret…</span></button>
+        <button class="fx-momentum__card" type="button" data-msg="Votre colis est bloqué au centre de tri. Payez 12 DH de frais avant ce soir : http://bit.ly/colis-ma-12"><span class="fx-momentum__from">SMS · « Livraison »</span><span class="fx-momentum__body">Votre colis est bloqué. Payez 12 DH de frais avant ce soir…</span></button>
+        <button class="fx-momentum__card" type="button" data-msg="Salam, c'est moi, j'ai changé de numéro. Tu peux m'envoyer 2000 DH par virement, je te rends demain, c'est urgent."><span class="fx-momentum__from">WhatsApp · Numéro inconnu</span><span class="fx-momentum__body">Salam, c'est moi, j'ai changé de numéro. Tu peux m'envoyer 2000 DH…</span></button>
+        <button class="fx-momentum__card" type="button" data-msg="Service client banque : une opération suspecte a été détectée. Communiquez le code reçu par SMS pour l'annuler."><span class="fx-momentum__from">Appel suivi d'un SMS</span><span class="fx-momentum__body">Une opération suspecte a été détectée. Communiquez le code reçu pour l'annuler.</span></button>
+        <button class="fx-momentum__card" type="button" data-msg="Bonjour, la réunion d'équipe est déplacée à 15 h demain. Merci."><span class="fx-momentum__from">WhatsApp · Équipe</span><span class="fx-momentum__body">La réunion d'équipe est déplacée à 15 h demain. Merci.</span></button>
+      </div>
+      <p class="arena-legend"><span>Exemples rédigés par l'équipe, liens fictifs</span><span>Le coach répond en français et en darija</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="outils" aria-labelledby="t-outils" tabindex="-1">
+  <div class="wrap">
+    <p class="kicker">Essayer maintenant</p>
+    <h2 id="t-outils">Les trois outils, dans votre navigateur.</h2>
+    <nav class="seg" role="tablist" aria-label="Outils">
+      <button role="tab" id="tab-scan" aria-controls="scan" aria-selected="true" data-tab="scan"><span class="n">01</span><span class="lbl-long">Audit du domaine</span><span class="lbl-short">Audit</span></button>
+      <button role="tab" id="tab-coach" aria-controls="coach" aria-selected="false" tabindex="-1" data-tab="coach"><span class="n">02</span><span class="lbl-long">Coach anti-arnaque</span><span class="lbl-short">Coach</span></button>
+      <button role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-tab="quiz"><span class="n">03</span><span class="lbl-long">Micro-formation</span><span class="lbl-short">Formation</span></button>
+    </nav>
+
+    <div class="panel" id="scan" role="tabpanel" aria-labelledby="tab-scan">
+      <div class="panel-in">
+        <div class="side">
+          <p class="kicker">Module 01 · Darqa Scan</p>
+          <h3>Votre domaine peut-il être usurpé ?</h3>
+          <p>Un fraudeur peut envoyer un e-mail qui semble venir de votre adresse si votre domaine n'est pas protégé. Vos clients, eux, ne verront pas la différence.</p>
+          <div class="why"><b>Pourquoi nous demandons ceci</b>Nous lisons seulement ce que tout Internet peut lire : vos enregistrements DNS et votre page d'accueil. Analysez un domaine qui vous appartient ou que vous êtes autorisé à évaluer.</div>
+        </div>
+        <div class="stage">
+          <form id="scanForm" class="field" novalidate>
+            <label for="domain">Nom de domaine</label>
+            <div class="row">
+              <input id="domain" name="domain" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="votre-entreprise.ma" required style="flex:1 1 240px;width:auto" aria-describedby="domainHint">
+              <button class="btn btn-primary" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Lancer l'audit</span> <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <span class="hint" id="domainHint">Exemple : mon-cabinet.ma, sans « https:// ». Les adresses complètes sont acceptées.</span>
+          </form>
+          <div id="scanOut" class="result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="coach" role="tabpanel" aria-labelledby="tab-coach" hidden>
+      <div class="panel-in">
+        <div class="side">
+          <p class="kicker">Module 02 · Darqa Coach</p>
+          <h3>Ce message est-il une arnaque ?</h3>
+          <p>Avant de cliquer, de payer ou de donner un code, faites lire le message. Le coach explique ce qui l'inquiète, sans jargon.</p>
+          <div class="why"><b>Ce que nous faisons du message</b>Il est analysé puis oublié : rien n'est enregistré. Retirez les noms et numéros si vous préférez, l'analyse fonctionne quand même.</div>
+        </div>
+        <div class="stage">
+          <form id="coachForm" class="field" novalidate>
+            <label for="msg">Message reçu</label>
+            <textarea id="msg" name="msg" placeholder="Collez ici le SMS, le WhatsApp ou l'e-mail, en français, en darija ou en arabe."></textarea>
+            <div class="examples" aria-label="Messages d'exemple">
+              <span>Essayer</span>
+              <button class="ex" type="button" data-ex="CNSS: lcompte dyalek gha ytbloka lyoum. Seft lina lcode li wslek f SMS daba: http://cnss-ma.info/verif">Faux SMS CNSS</button>
+              <button class="ex" type="button" data-ex="Bonjour, c'est le directeur. J'ai besoin d'un virement urgent vers un nouveau RIB aujourd'hui, restez discret s'il vous plaît.">Faux directeur</button>
+              <button class="ex" type="button" data-ex="Bonjour, la réunion d'équipe est déplacée à 15 h demain. Merci.">Message normal</button>
+            </div>
+            <div class="row"><button class="btn btn-primary" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Analyser le message</span> <span class="arrow" aria-hidden="true">→</span></button></div>
+          </form>
+          <div id="coachOut" class="result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="panel-in">
+        <div class="side">
+          <p class="kicker">Module 03 · Micro-formation</p>
+          <h3>Trois réflexes qui évitent la plupart des pièges.</h3>
+          <p>Le format prévu pour WhatsApp : une question par jour, la réponse expliquée en français et en darija.</p>
+          <div class="why"><b>Pas de piège</b>Il n'y a pas de note éliminatoire. Une erreur ici coûte zéro dirham, c'est tout l'intérêt.</div>
+        </div>
+        <div class="stage">
+          <div class="progress" id="quizProgress" aria-hidden="true"></div>
+          <div id="quizBox"></div>
+          <p class="note" id="quizScore" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-genie" data-fx="genie" aria-labelledby="genie-title">
+  <div class="fx-genie__copy">
+    <p class="kicker">Le rapport</p>
+    <h2 id="genie-title">Votre rapport arrive sur WhatsApp.</h2>
+    <p>Chaque lundi, la note de votre domaine et les corrections à transmettre à votre prestataire, en français et en darija.</p>
+  </div>
+  <article class="fx-genie__sheet">
+    <header><span>Rapport DARQA</span><span>Exemple</span></header>
+    <h3>votre-entreprise.ma</h3>
+    <p class="fx-genie__score">Note C · 65 / 100</p>
+    <ol>
+      <li>Publier une politique DMARC (p=quarantine, puis p=reject)</li>
+      <li>Terminer l'enregistrement SPF par -all</li>
+      <li>Activer l'en-tête HSTS</li>
+      <li>Ajouter une Content-Security-Policy</li>
+      <li>Activer DNSSEC chez l'hébergeur DNS</li>
+    </ol>
+    <footer>Audit passif · informations publiques uniquement</footer>
+  </article>
+  <div class="fx-genie__phone" aria-hidden="true"></div>
+</section>
+
+<section class="sec" id="secteurs" aria-labelledby="t-secteurs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Pour qui</p>
+        <h2 id="t-secteurs">Huit métiers, une même porte d'entrée : la boîte mail.</h2>
+      </div>
+      <p class="intro">Faites tourner le cylindre : pour chaque secteur, la fraude la plus typique à laquelle DARQA prépare l'équipe.</p>
+    </div>
+    <div class="fx-cylinder" data-fx="cylinder" aria-roledescription="carrousel" aria-label="Secteurs">
+      <ul class="fx-cylinder__faces">
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">01</span><h3>Cabinets comptables</h3><p>Paie, déclarations, données de dizaines de clients.</p><span class="fx-cylinder__risk">Faux ordre de virement</span></li>
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">02</span><h3>Cliniques et cabinets médicaux</h3><p>Dossiers patients, rendez-vous, règlements des mutuelles.</p><span class="fx-cylinder__risk">Fuite de données de santé</span></li>
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">03</span><h3>Agences de voyage</h3><p>Réservations, acomptes, passeports des clients.</p><span class="fx-cylinder__risk">Faux paiement de réservation</span></li>
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">04</span><h3>E-commerce</h3><p>Commandes, livraisons, avis clients, paiement à la livraison.</p><span class="fx-cylinder__risk">Usurpation du domaine</span></li>
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">05</span><h3>Écoles privées</h3><p>Inscriptions, frais de scolarité, messages aux parents.</p><span class="fx-cylinder__risk">Hameçonnage des parents</span></li>
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">06</span><h3>Agences immobilières</h3><p>Cautions, compromis, coordonnées bancaires des clients.</p><span class="fx-cylinder__risk">Faux RIB de caution</span></li>
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">07</span><h3>Avocats et notaires</h3><p>Actes, pièces confidentielles, fonds en séquestre.</p><span class="fx-cylinder__risk">Fuite de dossiers clients</span></li>
+        <li class="fx-cylinder__face"><span class="fx-cylinder__i">08</span><h3>Transport et logistique</h3><p>Fournisseurs, factures, suivi des expéditions.</p><span class="fx-cylinder__risk">Fausse facture fournisseur</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec pricing" id="tarifs" aria-labelledby="t-tarifs">
+  <div class="topo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Abonnements</p>
+        <h2 id="t-tarifs">Un prix lisible, par taille d'équipe.</h2>
+      </div>
+      <p class="intro">Commencez par l'audit gratuit. Passez à l'abonnement quand vous voulez que toute l'équipe soit entraînée et suivie.</p>
+    </div>
+
+    <div class="calc reveal">
+      <div class="seg" role="group" aria-label="Affichage des prix">
+        <button type="button" aria-pressed="true" data-view="catalog">Prix catalogue</button>
+        <button type="button" aria-pressed="false" data-view="team">Votre équipe</button>
+      </div>
+      <div class="seats">
+        <label for="seats">Nombre de salariés</label>
+        <input type="range" id="seats" min="1" max="250" step="1" value="8" aria-describedby="seatsHint">
+        <output id="seatsOut" for="seats" class="num">8</output>
+      </div>
+      <span class="ht" id="seatsHint">Montants hors taxes, en dirhams</span>
+    </div>
+
+    <ul class="plans" id="plans">
+      <li class="plan" data-plan="free">
+        <div class="flip">
+          <div class="face front">
+            <h3>Scan gratuit</h3>
+            <p class="for">Pour savoir où vous en êtes, sans engagement.</p>
+            <p class="price"><b class="num" data-odo>0</b><span>MAD</span></p>
+            <ul>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Audit du domaine, 10 contrôles</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Coach anti-arnaque sur le web</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Trois questions de formation</li>
+            </ul>
+            <a class="btn btn-ghost" href="#outils">Lancer l'audit</a>
+          </div>
+          <div class="face back" aria-hidden="true" inert>
+            <h3>Scan gratuit</h3>
+            <p class="fit yes">Adapté à toutes les tailles</p>
+            <p class="total num">0 MAD</p>
+            <dl><dt>Par mois</dt><dd>0</dd><dt>Salariés</dt><dd data-seats>8</dd></dl>
+            <a class="btn btn-ghost" href="#outils" tabindex="-1">Lancer l'audit</a>
+          </div>
+        </div>
+      </li>
+      <li class="plan featured" data-plan="essentiel">
+        <span class="tag">Conseillé aux TPE</span>
+        <div class="flip">
+          <div class="face front">
+            <h3>Essentiel</h3>
+            <p class="for">TPE de 1 à 10 postes. Forfait unique.</p>
+            <p class="price"><b class="num" data-odo>199</b><span>MAD HT / mois</span></p>
+            <ul>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tout le gratuit, sans limite</li>
+              <li class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Rapport hebdomadaire sur WhatsApp <em>prévu</em></span></li>
+              <li class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Une question par jour à l'équipe <em>prévu</em></span></li>
+            </ul>
+            <a class="btn btn-primary" href="#outils">Commencer gratuitement <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="face back" aria-hidden="true" inert>
+            <h3>Essentiel</h3>
+            <p class="fit" data-fit>—</p>
+            <p class="total num" data-total>—</p>
+            <dl><dt>Par mois</dt><dd data-month>—</dd><dt>Sur 12 mois</dt><dd data-year>—</dd></dl>
+            <a class="btn btn-primary" href="#outils" tabindex="-1">Commencer gratuitement</a>
+          </div>
+        </div>
+      </li>
+      <li class="plan" data-plan="pme">
+        <div class="flip">
+          <div class="face front">
+            <h3>PME</h3>
+            <p class="for">De 11 à 50 utilisateurs.</p>
+            <p class="price"><b class="num" data-odo>25</b><span>MAD HT / utilisateur / mois</span></p>
+            <ul>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tout l'offre Essentiel</li>
+              <li class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Simulations d'hameçonnage consenties <em>prévu</em></span></li>
+              <li class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Tableau de bord de l'équipe <em>prévu</em></span></li>
+            </ul>
+            <a class="btn btn-ghost" href="#outils">Commencer gratuitement</a>
+          </div>
+          <div class="face back" aria-hidden="true" inert>
+            <h3>PME</h3>
+            <p class="fit" data-fit>—</p>
+            <p class="total num" data-total>—</p>
+            <dl><dt>Par mois</dt><dd data-month>—</dd><dt>Sur 12 mois</dt><dd data-year>—</dd></dl>
+            <a class="btn btn-ghost" href="#outils" tabindex="-1">Commencer gratuitement</a>
+          </div>
+        </div>
+      </li>
+      <li class="plan" data-plan="pro">
+        <div class="flip">
+          <div class="face front">
+            <h3>Pro</h3>
+            <p class="for">De 50 à 250 utilisateurs, données sensibles.</p>
+            <p class="price"><b class="num" data-odo>35</b><span>MAD HT / utilisateur / mois</span></p>
+            <ul>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tout l'offre PME</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mise en service accompagnée : 2 500 MAD HT, une fois</li>
+              <li class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Kit de conformité loi 09-08 <em>prévu</em></span></li>
+              <li class="soon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Simulations vocales <em>prévu, mois 18</em></span></li>
+            </ul>
+            <a class="btn btn-ghost" href="#outils">Commencer gratuitement</a>
+          </div>
+          <div class="face back" aria-hidden="true" inert>
+            <h3>Pro</h3>
+            <p class="fit" data-fit>—</p>
+            <p class="total num" data-total>—</p>
+            <dl><dt>Par mois</dt><dd data-month>—</dd><dt>Mise en service</dt><dd>2 500</dd><dt>Première année</dt><dd data-year>—</dd></dl>
+            <a class="btn btn-ghost" href="#outils" tabindex="-1">Commencer gratuitement</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <p class="sr" aria-live="polite" id="quoteLive"></p>
+
+    <div class="pilot">
+      <span class="badge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 12.2 7l5 .7-3.6 3.5.9 4.9L10 13.8 5.5 16.1l.9-4.9L2.8 7.7l5-.7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+      <p><b>Pilote gratuit pour 5 PME, mois 1 à 3.</b> Le paiement en ligne n'est pas encore actif dans ce MVP : aucune carte n'est demandée. Les fonctions marquées « prévu » sont sur la feuille de route ; la répartition des fonctions par offre est une proposition de l'équipe.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="engagements" aria-labelledby="t-eng">
+  <div class="wrap promise">
+    <div>
+      <p class="kicker">Nos engagements</p>
+      <h2 id="t-eng">Un outil de sécurité doit d'abord être digne de confiance.</h2>
+      <ul>
+        <li class="reveal"><span class="badge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <div><b>Audit passif</b><p>Nous lisons des informations publiques. Aucune tentative d'intrusion, aucune requête vers vos serveurs internes.</p></div></li>
+        <li class="reveal"><span class="badge"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 8.5V6.5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <div><b>Rien n'est conservé</b><p>Les messages analysés ne sont pas enregistrés. Le service est conçu pour respecter la loi 09-08 sur les données personnelles.</p></div></li>
+        <li class="reveal"><span class="badge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5h12M10 4.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b>Vous restez maître</b><p>Pas de compte, pas d'installation. Les corrections sont rédigées pour que votre prestataire actuel puisse les appliquer.</p></div></li>
+      </ul>
+    </div>
+    <blockquote class="quote reveal" data-illume>Le maillon le plus exposé d'une entreprise n'est pas son ordinateur, c'est la personne qui répond au téléphone.
+      <small>Principe de conception de DARQA</small></blockquote>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="t-faq">
+  <div class="wrap faq">
+    <div>
+      <p class="kicker">Questions</p>
+      <h2 id="t-faq">Avant de vous abonner.</h2>
+    </div>
+    <div>
+      <details><summary>Comment suis-je facturé ?</summary>
+        <p>Essentiel est un forfait de 199 MAD HT par mois jusqu'à 10 postes. PME et Pro sont facturés par utilisateur et par mois, hors taxes ; Pro ajoute une mise en service unique de 2 500 MAD HT. Le paiement en ligne n'est pas encore actif : pendant le pilote, aucune facture n'est émise.</p></details>
+      <details><summary>Que devient le message que je colle dans le coach ?</summary>
+        <p>Il est analysé puis oublié : il n'est pas enregistré. Vous pouvez retirer les noms et numéros avant de le coller, l'analyse fonctionne quand même. Le service est conçu pour respecter la loi 09-08.</p></details>
+      <details><summary>L'audit peut-il abîmer mon site ?</summary>
+        <p>Non. Il lit seulement ce que tout Internet peut lire : vos enregistrements DNS publics et votre page d'accueil en HTTPS. Analysez uniquement un domaine qui vous appartient ou que vous êtes autorisé à évaluer.</p></details>
+      <details><summary>Le rapport WhatsApp est-il déjà disponible ?</summary>
+        <p>Pas encore. Dans ce MVP, les trois outils fonctionnent dans le navigateur. L'envoi sur WhatsApp Business, le tableau de bord et les simulations sont prévus et marqués comme tels dans les offres.</p></details>
+      <details><summary>Faut-il un informaticien dans l'équipe ?</summary>
+        <p>Non. Chaque point est expliqué en français et en darija, avec la correction exacte à transmettre à votre hébergeur ou à votre prestataire.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fx-landscape final" data-fx="landscape" aria-labelledby="t-final">
+  <div class="wrap fx-landscape__content">
+    <p class="kicker">Commencer</p>
+    <h2 id="t-final">Fermez la porte aux fraudeurs.</h2>
+    <p>Trente secondes pour savoir si votre domaine peut être imité. Gratuit, sans compte, sans installation.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="#outils" data-open="scan">Vérifier mon domaine <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#tarifs">Voir les abonnements</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="stipple" aria-hidden="true">
+    <svg preserveAspectRatio="none" viewBox="0 0 100 100">
+      <defs>
+        <pattern id="st" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".22" fill="oklch(64% 0.02 60)"/></pattern>
+        <filter id="stn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="SourceGraphic" operator="in"/></filter>
+      </defs>
+      <rect width="100" height="100" fill="url(#st)" filter="url(#stn)"/>
+    </svg>
+  </div>
+  <p class="wrap wordmark" aria-hidden="true"><span data-split="chars">DARQA</span><span class="ar" lang="ar">درقة</span></p>
+  <div class="wrap cols">
+    <span>DARQA · MVP 0.1 · Projet d'atelier « Imaginez votre startup » · Ing. IA &amp; Cyber 5A</span>
+    <span>Audit passif · aucune donnée conservée · prix HT en dirhams</span>
+  </div>
+</footer>
+</body>
+</html>

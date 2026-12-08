@@ -1,0 +1,22 @@
+/* DARQA FX · landscape : paysage tramé en section de fin d'appel à l'action. */
+.fx-landscape{
+  position:relative;
+  isolation:isolate;
+  min-height:min(88vh,760px);
+  overflow:hidden;
+  background:var(--bg);
+}
+.fx-landscape__canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  display:block;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  pointer-events:none;
+}
+.fx-landscape__content{
+  position:relative;
+}

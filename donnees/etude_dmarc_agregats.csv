@@ -1,0 +1,10 @@
+indicateur;categorie;domaines;part_pct;usurpation_possible
+politique_dmarc;absente;18;31,6;oui
+politique_dmarc;p=none (observation);14;24,6;oui
+politique_dmarc;p=quarantine;10;17,5;non
+politique_dmarc;p=reject;15;26,3;non
+politique_dmarc;total;57;100,0;
+spf;enregistrement present;54;94,7;
+spf;mode strict (-all);42;73,7;
+# Mesure de l equipe DARQA par DNS-over-HTTPS le 07/12/2026, n = 57 grandes organisations marocaines.
+# Donnees agregees uniquement : aucun nom de domaine ni d organisation n est publie. Methode : annexe C du dossier.

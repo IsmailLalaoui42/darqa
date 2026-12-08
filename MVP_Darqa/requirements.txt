@@ -1,0 +1,3 @@
+# Le MVP fonctionne avec la seule bibliotheque standard Python 3.10+.
+# Optionnel : active le mode IA du coach si des identifiants d'API sont disponibles.
+anthropic>=1.0

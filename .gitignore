@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Fichiers temporaires d'Office
+~$*
+
+# Secrets et configuration locale
+.env
+.env.*
+
+# Captures et fichiers de travail
+.design-check/
+.taste-skill/
+.playwright-cli/
+graphify-out/
+
+# Fichier régénéré par sources/deck_data.py
+sources/deck_data.json

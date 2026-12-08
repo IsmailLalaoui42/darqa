@@ -1,0 +1,5 @@
+/* DARQA FX · liquid : couche de révélation liquide du héros (canvas décoratif). */
+.fx-liquid{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:layout paint}
+.fx-liquid__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+/* Source du texte : présente dans le DOM, masquée visuellement. */
+.fx-liquid__src{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:pre}

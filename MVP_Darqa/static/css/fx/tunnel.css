@@ -1,0 +1,66 @@
+/* DARQA FX : tunnel hyperespace (voir static/js/fx/tunnel.js).
+   Piste haute + scène collante ; le canvas, la lueur et le voile sont insérés par le JS. */
+.fx-tunnel-track{position:relative;height:260vh;background:var(--bg)}
+@media (max-width:640px){.fx-tunnel-track{height:200vh}}
+
+.fx-tunnel{
+  position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate;contain:paint;
+  background:var(--bg);color:var(--fg);
+  --tunnel-p:0;--tunnel-warp:0;
+}
+@supports (height:100svh){.fx-tunnel{height:100svh}}
+
+.fx-tunnel__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* lueur thermique au point de fuite : grandit avec la progression */
+.fx-tunnel__glow{
+  position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;
+  pointer-events:none;opacity:0;transform-origin:50% 50%;
+  background:radial-gradient(closest-side circle at 50% 50%,
+    color-mix(in oklch,var(--accent) 34%,transparent) 0%,
+    color-mix(in oklch,var(--accent) 13%,transparent) 30%,
+    color-mix(in oklch,var(--accent) 3%,transparent) 62%,
+    transparent 100%);
+  will-change:transform,opacity;
+}
+/* fondu final vers la couleur de fond (passage de relais à la section suivante) */
+.fx-tunnel__veil{position:absolute;inset:0;pointer-events:none;opacity:0;background:var(--bg);will-change:opacity}
+
+.fx-tunnel__copy{
+  position:absolute;inset:0;z-index:3;display:grid;place-items:center;
+  padding:var(--s6);--tunnel-copy:0;
+}
+/* voile doux sous le texte : lisibilité au-dessus des traînées */
+.fx-tunnel__copy::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 58% 40% at 50% 50%,
+    color-mix(in oklch,var(--bg) 82%,transparent) 0%,
+    color-mix(in oklch,var(--bg) 52%,transparent) 55%,
+    transparent 100%);
+  opacity:var(--tunnel-copy);
+}
+.fx-tunnel__line{
+  grid-area:1/1;position:relative;margin:0;text-align:center;text-wrap:balance;
+  max-width:min(19em,calc(100vw - 2 * var(--s6)));
+  font:400 clamp(1.8rem,1rem + 3vw,3.4rem)/1.15 var(--font-display);letter-spacing:-0.012em;
+  color:var(--fg);text-shadow:0 0 var(--s7) color-mix(in oklch,var(--bg) 88%,transparent);
+  opacity:0;visibility:hidden;transform-origin:50% 50%;will-change:transform,opacity,filter;
+}
+/* filet d'accent au-dessus de chaque ligne (un seul visible à la fois) */
+.fx-tunnel__line::before{
+  content:"";display:block;width:var(--s7);height:1px;margin:0 auto var(--s5);background:var(--accent);
+}
+
+/* ---------- mouvement réduit / sans script : image fixe, trois lignes empilées lisibles ---------- */
+.fx-tunnel-track--static{height:auto}
+.fx-tunnel-track--static .fx-tunnel{position:relative;height:auto;min-height:100vh;contain:none}
+.fx-tunnel-track--static .fx-tunnel__copy{position:relative;inset:auto;z-index:3;display:flex;flex-direction:column;align-items:center;gap:var(--s8);padding:var(--s9) var(--s6)}
+.fx-tunnel-track--static .fx-tunnel__copy::before{opacity:1}
+.fx-tunnel-track--static .fx-tunnel__line{opacity:1;visibility:visible;transform:none;filter:none;will-change:auto}
+@media (prefers-reduced-motion:reduce),(scripting:none){
+  .fx-tunnel-track{height:auto}
+  .fx-tunnel{position:relative;height:auto;min-height:100vh;contain:none}
+  .fx-tunnel__copy{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;gap:var(--s8);padding:var(--s9) var(--s6)}
+  .fx-tunnel__copy::before{opacity:1}
+  .fx-tunnel__line{opacity:1;visibility:visible;transform:none;filter:none;will-change:auto}
+}

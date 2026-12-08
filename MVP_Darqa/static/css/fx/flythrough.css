@@ -1,0 +1,108 @@
+/* DARQA FX · flythrough : survol 3D des étapes « Comment ça marche ».
+   Par défaut (sans JS, mouvement réduit, écran < 380 px) : cartes empilées, lisibles.
+   Avec JS : la classe .fx-flythrough--live transforme la section en piste haute + scène collante. */
+
+/* ---------- état statique (par défaut) ---------- */
+.fx-flythrough{ position:relative; padding:var(--s8) var(--s6); }
+.fx-flythrough__intro{ max-width:72rem; margin:0 auto var(--s7); }
+.fx-flythrough__planes{
+  list-style:none; margin:0 auto; padding:0; max-width:72rem;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:var(--s5);
+}
+.fx-flythrough__plane{
+  position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s3);
+  padding:var(--s6); background:var(--card); border:1px solid var(--line); border-top-color:var(--rim);
+  border-radius:var(--r-card); color:var(--fg);
+}
+.fx-flythrough__plane h3{
+  margin:0; font-family:var(--font-sans); font-weight:600; font-size:var(--t-xl); line-height:1.15; letter-spacing:-.01em;
+}
+.fx-flythrough__plane p{ margin:0; color:var(--fg-muted); font-size:var(--t-m); line-height:1.55; }
+.fx-flythrough__n{
+  font-family:var(--font-mono); font-size:var(--t-3xl); line-height:1; color:var(--fg-faint);
+  font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+}
+.fx-flythrough__t{
+  margin-top:var(--s2); padding:var(--s1) var(--s3); border:1px solid var(--line-strong); border-radius:var(--r-pill);
+  font-family:var(--font-mono); font-size:var(--t-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--fg-muted);
+}
+.fx-flythrough__rim,.fx-flythrough__floor,.fx-flythrough__hud{ display:none; }
+
+/* ---------- état vivant ---------- */
+.fx-flythrough--live{
+  padding:0;
+  height:calc(var(--fx-ft-n,3) * 100vh + 100vh);
+  height:calc(var(--fx-ft-n,3) * 100svh + 100svh);
+}
+.fx-flythrough--live .fx-flythrough__stage{
+  position:sticky; top:0; height:100vh; height:100svh; overflow:clip; isolation:isolate;
+  background:var(--bg);
+}
+.fx-flythrough--live .fx-flythrough__intro{
+  position:absolute; z-index:3; top:clamp(var(--s7),9svh,var(--s8)); left:0; right:0;
+  margin:0 auto; padding:0 var(--s6); box-sizing:border-box; max-width:72rem;
+  will-change:transform,opacity,filter;
+}
+.fx-flythrough--live .fx-flythrough__floor{
+  display:block; position:absolute; inset:0; z-index:0; pointer-events:none;
+  perspective:1100px; perspective-origin:50% 50%; overflow:clip;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 50%,oklch(0% 0 0 / .45) 62%,oklch(0% 0 0) 88%);
+          mask-image:linear-gradient(to bottom,transparent 50%,oklch(0% 0 0 / .45) 62%,oklch(0% 0 0) 88%);
+}
+.fx-flythrough__floor-plane{
+  position:absolute; left:50%; width:3600px; margin-left:-1800px; height:3000px;
+  top:calc(50% + var(--fx-ft-floor,300px) - 3000px);
+  transform-origin:50% 100%; transform:translateZ(900px) rotateX(90deg);
+  background-image:
+    linear-gradient(to right,var(--line-strong) 1.5px,transparent 1.5px),
+    linear-gradient(to bottom,var(--line-strong) 1.5px,transparent 1.5px);
+  background-size:150px 150px; background-position:center bottom;
+  will-change:transform; backface-visibility:hidden;
+}
+.fx-flythrough--live .fx-flythrough__planes{
+  position:absolute; inset:0; z-index:2; max-width:none; margin:0; padding:0; display:block;
+  perspective:1100px; perspective-origin:50% 50%;
+}
+.fx-flythrough--live .fx-flythrough__plane{
+  position:absolute; inset:0; margin:auto; box-sizing:border-box;
+  width:min(560px,calc(100% - 2 * var(--s5))); height:max-content;
+  will-change:transform,opacity,filter; backface-visibility:hidden;
+}
+.fx-flythrough--live .fx-flythrough__rim{
+  display:block; position:absolute; inset:-1px; pointer-events:none; border-radius:inherit; opacity:0;
+}
+.fx-flythrough__rim::before,.fx-flythrough__rim::after{ content:""; position:absolute; inset:0; border-radius:inherit; }
+.fx-flythrough__rim::before{
+  border:1px solid var(--accent);
+  -webkit-mask-image:linear-gradient(to bottom,oklch(0% 0 0) 0,transparent 62%);
+          mask-image:linear-gradient(to bottom,oklch(0% 0 0) 0,transparent 62%);
+}
+.fx-flythrough__rim::after{
+  inset:-1px; background:radial-gradient(120% 70% at 50% 0%,color-mix(in oklch,var(--accent) 22%,transparent),transparent 70%);
+  -webkit-mask-image:linear-gradient(to bottom,oklch(0% 0 0),transparent 55%);
+          mask-image:linear-gradient(to bottom,oklch(0% 0 0),transparent 55%);
+}
+.fx-flythrough--live .fx-flythrough__hud{
+  display:flex; align-items:center; gap:var(--s4); position:absolute; z-index:4; left:0; right:0; bottom:var(--s6);
+  margin:0 auto; padding:0 var(--s6); box-sizing:border-box; max-width:72rem; pointer-events:none;
+  font-family:var(--font-mono); font-size:var(--t-s); color:var(--fg-muted); font-variant-numeric:tabular-nums;
+  will-change:opacity;
+}
+.fx-flythrough__ctr{ display:inline-flex; gap:.5ch; letter-spacing:.08em; }
+.fx-flythrough__cur{ display:inline-block; color:var(--fg); }
+.fx-flythrough__bar{ position:relative; flex:0 0 var(--s9); height:1px; background:var(--line-strong); overflow:hidden; }
+.fx-flythrough__bar i{
+  position:absolute; inset:0; background:var(--fg-muted); transform-origin:0 50%; transform:scaleX(0);
+}
+
+@media (max-width:519px){
+  .fx-flythrough{ padding:var(--s7) var(--s5); }
+  .fx-flythrough--live{ padding:0; }
+  .fx-flythrough--live{
+    height:calc(var(--fx-ft-n,3) * 100vh + 60vh);
+    height:calc(var(--fx-ft-n,3) * 100svh + 60svh);
+  }
+  .fx-flythrough--live .fx-flythrough__intro{ top:var(--s7); padding:0 var(--s5); }
+  .fx-flythrough--live .fx-flythrough__hud{ padding:0 var(--s5); bottom:var(--s5); }
+  .fx-flythrough--live .fx-flythrough__plane{ padding:var(--s5); }
+}

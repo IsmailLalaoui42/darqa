@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="165.6pt" viewBox="0 0 460.8 165.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T17:26:40.593851</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 165.6 
+L 460.8 165.6 
+L 460.8 0 
+L 0 0 
+L 0 165.6 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 125.99 144.288 
+L 451.08 144.288 
+L 451.08 9.72 
+L 125.99 9.72 
+L 125.99 144.288 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI'; text-anchor: end; fill: #020508" x="122.49" y="28.459675" transform="rotate(-0 122.49 28.459675)">Aucune politique DMARC</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI'; text-anchor: end; fill: #020508" x="122.49" y="62.92011" transform="rotate(-0 122.49 62.92011)">DMARC p=none (observation)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI'; text-anchor: end; fill: #020508" x="122.49" y="97.380546" transform="rotate(-0 122.49 97.380546)">DMARC p=quarantine</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'Segoe UI'; text-anchor: end; fill: #020508" x="122.49" y="131.818403" transform="rotate(-0 122.49 131.818403)">DMARC p=reject</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 125.99 34.789967 
+L 360.0548 34.789967 
+L 360.0548 15.836727 
+L 125.99 15.836727 
+z
+" clip-path="url(#pd25489e205)" style="fill: #ff7448"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 125.99 69.250402 
+L 308.0404 69.250402 
+L 308.0404 50.297163 
+L 125.99 50.297163 
+z
+" clip-path="url(#pd25489e205)" style="fill: #ff7448"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 125.99 103.710837 
+L 256.026 103.710837 
+L 256.026 84.757598 
+L 125.99 84.757598 
+z
+" clip-path="url(#pd25489e205)" style="fill: #9aa3aa"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 125.99 138.171273 
+L 321.044 138.171273 
+L 321.044 119.218033 
+L 125.99 119.218033 
+z
+" clip-path="url(#pd25489e205)" style="fill: #9aa3aa"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Mono'; text-anchor: start; fill: #020508" x="365.25624" y="27.608347" transform="rotate(-0 365.25624 27.608347)">18  ·  31,6 %</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Mono'; text-anchor: start; fill: #020508" x="313.24184" y="62.068782" transform="rotate(-0 313.24184 62.068782)">14  ·  24,6 %</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Mono'; text-anchor: start; fill: #020508" x="261.22744" y="96.529218" transform="rotate(-0 261.22744 96.529218)">10  ·  17,5 %</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Mono'; text-anchor: start; fill: #020508" x="326.24544" y="130.989653" transform="rotate(-0 326.24544 130.989653)">15  ·  26,3 %</text>
+   </g>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 7px; font-family: 'IBM Plex Mono'; text-anchor: start; fill: #4f565c" x="4.608" y="162.288" transform="rotate(-0 4.608 162.288)">Orange : usurpation possible (56,1 %). Mesure DNS-over-HTTPS du 07/12/2026, n = 57 domaines.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd25489e205">
+   <rect x="125.99" y="9.72" width="325.09" height="134.568"/>
+  </clipPath>
+ </defs>
+</svg>

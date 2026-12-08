@@ -1,0 +1,44 @@
+/* ==========================================================================
+   DARQA · jetons de design (source unique, partagée par la page et les effets)
+   Constitution « Precision UI/UX », archétype « Molten Amber & Obsidian », en OKLCH.
+   Mathématiques : phi = 1,618 ; racine de phi = 1,272 ; espacements et durées de Fibonacci.
+   ========================================================================== */
+:root{
+  --phi:1.618;
+  --bg:oklch(9% 0.008 50);
+  --bg-2:oklch(13% 0.010 50);
+  --card:oklch(15% 0.012 50 / .78);
+  --card-solid:oklch(16% 0.012 50);
+  --fg:oklch(96% 0.010 70);
+  --fg-muted:oklch(78% 0.020 60);
+  --fg-faint:oklch(64% 0.020 60);
+  --line:oklch(100% 0 0 / .09);
+  --line-strong:oklch(100% 0 0 / .16);
+  --rim:oklch(100% 0 0 / .22);
+  --accent:oklch(72% 0.18 38);
+  --accent-core:oklch(95% 0.035 75);
+  --accent-deep:oklch(47% 0.15 40);
+  --ok:oklch(80% 0.14 150);
+  --warn:oklch(84% 0.13 85);
+  --bad:oklch(70% 0.19 25);
+  --paper:oklch(94% 0.018 80);
+  --ink:oklch(22% 0.015 50);
+
+  --font-display:Georgia,"Newsreader","Times New Roman",serif;
+  --font-sans:"Segoe UI","Inter",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono","JetBrains Mono",Consolas,"Courier New",monospace;
+
+  /* échelle modulaire : 16 px x 1,272^n */
+  --t-xs:.786rem;--t-s:.886rem;--t-m:1.063rem;--t-l:1.272rem;--t-xl:1.618rem;--t-2xl:2.058rem;--t-3xl:2.618rem;--t-4xl:4.236rem;
+  /* espacements Fibonacci sur 4 px */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:32px;--s7:56px;--s8:88px;--s9:144px;
+  /* rayons concentriques : extérieur = intérieur + marge */
+  --r-shell:32px;--r-card:24px;--r-inner:16px;--r-badge:12px;--r-pill:999px;
+  /* mouvement : durées de Fibonacci */
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --ease-press:cubic-bezier(0.2,0,0,1);
+  --d-press:144ms;--d-hover:233ms;--d-ui:377ms;--d-reveal:610ms;--d-fill:987ms;--d-draw:1597ms;
+  --shadow:0 20px 50px oklch(0% 0 0 / .45);
+  --sheen:inset 0 1px 0 oklch(100% 0 0 / .10),inset 0 -1px 0 oklch(0% 0 0 / .25);
+}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}

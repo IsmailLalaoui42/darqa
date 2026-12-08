@@ -1,0 +1,48 @@
+/* DARQA · effets typographiques (voir js/fx/type.js).
+   Seules les propriétés transform, opacity et clip-path sont animées. Courbe maison --ease. */
+
+/* ---- 1. titres : mots derrière un masque ---- */
+/* le titre attend son découpage ; filet de sécurité : il s'affiche seul après 2,4 s si le script manque */
+.js [data-split]:not([data-split-done]){opacity:0;animation:split-failsafe 1ms 2.4s forwards}
+@keyframes split-failsafe{to{opacity:1}}
+[data-split] .sword{display:inline-block;white-space:nowrap}
+[data-split] .sw{display:inline-block;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em;
+  clip-path:inset(-.6em -.4em 0 -.4em)}
+[data-split] .si{display:inline-block;transform:translate3d(0,112%,0) rotate(3deg);transform-origin:0 100%;
+  transition:transform var(--d-fill) var(--ease);transition-delay:calc(var(--i) * 55ms)}
+[data-split="chars"] .si{transition-duration:1.2s;transition-delay:calc(var(--i) * 34ms)}
+[data-split].is-in .si{transform:none}
+[data-split].is-done .sw{clip-path:none}
+/* le titre principal attend que la page soit posée */
+h1[data-split] .si{transition-delay:calc(var(--i) * 55ms + 89ms)}
+
+/* ---- 2. étiquettes déchiffrées : police mono et espaces conservés, la largeur ne bouge pas ---- */
+.fx-scr > .fxt{white-space:pre-wrap}
+
+/* ---- 3. lecture guidée ---- */
+[data-illume]{view-timeline-name:--illume}
+[data-illume] .iw{opacity:.22}
+@supports (animation-timeline:view()){
+  [data-illume] .iw{animation:illume linear both;animation-timeline:--illume;
+    animation-range:cover calc(10% + var(--i) * 26% / var(--n)) cover calc(20% + var(--i) * 26% / var(--n))}
+}
+@keyframes illume{from{opacity:.22}to{opacity:1}}
+[data-illume].lit .iw{opacity:1;transition:opacity var(--d-ui) var(--ease);transition-delay:calc(var(--i) * 21ms)}
+
+/* ---- 4b. odomètre ---- */
+.odo{display:inline-flex;user-select:none}
+.odd{display:inline-block;height:1.1em;overflow:clip;vertical-align:top}
+.ods{display:flex;flex-direction:column;transform:translate3d(0,0,0);
+  transition:transform var(--d-draw) var(--ease);transition-delay:calc(var(--i) * 89ms)}
+.ods > span{display:block;height:1.1em;line-height:1.1}
+.is-in .ods{transform:translate3d(0,calc(var(--d) * -1.1em),0)}
+.price b[data-odo]{line-height:1.1}
+
+@media (prefers-reduced-motion:reduce){
+  [data-split] .si{transform:none;transition:none}
+  [data-split] .sw{clip-path:none}
+  [data-illume] .iw{opacity:1;animation:none}
+}
+@media (forced-colors:active){
+  [data-illume] .iw{opacity:1;animation:none}
+}
